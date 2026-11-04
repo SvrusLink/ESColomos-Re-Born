@@ -1,0 +1,16 @@
+body {
+	margin: 0;
+	line-height: normal;
+}
+
+
+:root {
+	/* Font */
+	--font-dm-sans: DM Sans, Arial, sans-serif;
+	--font-rubik: Rubik, Arial, sans-serif;
+
+	--blueCeti: #0072bc;
+	--orangeCeti: #F58220;
+	--whiteCeti: #fdfcfc;
+	--grayCeti: #c5d5df;
+}

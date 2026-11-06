@@ -11,43 +11,52 @@
 </head>
 
 <body>
-    <div class="blueRing1">
-    </div>
-    <div class="blueRing2">
-    </div>
-    <div class="whiteRing1">
-    </div>
-    <div class="whiteRing2">
-    </div>
-    <div class="orangeRing1">
-    </div>
-    <div class="orangeRing2">
+
+    <div class="decoration-Rings">
+        <div class="blueRing1"></div>
+        <div class="blueRing2"></div>
+        <div class="whiteRing1"></div>
+        <div class="whiteRing2"></div>
+        <div class="orangeRing1"></div>
+        <div class="orangeRing2"></div>
     </div>
 
     <div class="terminal-container">
+        
+        <div class="logo-container">
+            <img src="../img/logoCeti.png" alt="Logo" class="logo">
+            <h1 class="logo-title">ceti</h1>
+            <p class="logo-text">Centro de Enseñanza Técnica Superior</p>
+        </div>
+
         <h1 class="titulo">Control Escolar</h1>
 
-        <div>
-            <label for="reg" class="form">Correo:</label>
-            <input type="text" id="mail" name="mail">
-        </div>
+        <form class="formulario" id="loginForm">
+            <div class="section-field">
+                <label for="mail" class="form-label">Usuario</label>
+                <input type="text" id="mail" name="mail" placeholder="Ingrese su usuario o correo" required>
+            </div>
 
-        <div class="section-field">
-            <label for="pass" class="form">Contraseña:</label>
-            <input type="password" id="pass" name="pass">
-        </div>
-        
-        <div class="section-field">
-            <input type="radio" class="radio" id="remember" name="remember">
-        </div>
+            <div class="section-field">
+                <label for="pass" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="pass" placeholder="Ingrese su contraseña" required>
+            </div>
 
-        <div class="section-field">
-            <a href="">Recuperar Contraseña</a>
-        </div>
+            <div class="section-field">
+                <input type="checkbox" class="radio" id="remember" name="remember">
+                <label for="remember" class="form-label">Recordarme</label>
+            </div>
 
-        <div class="section-field">
-            <button id="btnGenerate" class="cyber-btn">Iniciar Sesion</button>
-        </div>
+            <div class="section-field">
+                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <div class="section-field">
+                <button type="submit" id="btnGenerate" class="btnLogin">Iniciar Sesion</button>
+            </div>
+
+        </form>
+
     </div>
 </body>
 

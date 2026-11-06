@@ -1,3 +1,31 @@
+body {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--whiteCeti);
+}
+
+/* anillos de colores */
+.decoration-Rings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+
+    /*imagen de la de gobierno */
+    background-image: url('../img/fondoPag.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 .blueRing1 {
     position: absolute;
     top: 90.45px;
@@ -76,21 +104,48 @@
     flex-shrink: 0;
 }
 
-body {
-    display: flex;
-    justify-content: right;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    overflow: hidden;
-}
+/*formulario*/
 
 .terminal-container {
     margin-right: 10%;
-    padding: 30px;
+    padding: 20px;
     border-radius: 8px;
-    width: 400px;
+    width: 420px;
     max-width: 90%;
+    border-radius: 8px;
+    z-index: 2;
+    
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.logo-title {
+    font-size: 48px;
+    color: var(--blackCeti, #000);
+    font-family: var(--font-dm-sans);
+    font-weight: 800;
+    margin: 0;
+}
+
+.logo-text {
+    font-size: 14px;
+    color: var(--color-black, #000);
+    font-family: var(--font-rubik);
+    font-weight: 500;
+    margin: 0;
 }
 
 .section-field {
@@ -105,6 +160,7 @@ body {
     color: var(--color-black);
     text-align: left;
     display: inline-block;
+    margin-bottom: 10px;
 }
 
 .form {
@@ -116,21 +172,54 @@ body {
     display: inline-block;
 }
 
+.form-label {
+    position: relative;
+    font-size: 16px;
+    font-family: var(--font-rubik);
+    color: var(--color-black, #000);
+    text-align: left;
+    display: inline-block;
+}
+
 input {
     background: var(--grayCeti);
-    opacity: 25%;
+    color: var(--color-black, #000); 
     border-radius: 5px;
-    border: 2px solid;
-    border-color: var(--blueCeti);
-    width: 110%;
+    border: 2px solid var(--blueCeti);
+    width: 100%; 
     height: 45px;
     padding: 10px;
     margin-top: 5px;
     font-family: inherit;
     box-sizing: border-box;
+    font-size: 16px;
 }
 
-button {
+input:focus {
+    outline: none;
+    border-color: var(--orangeCeti);
+    background-color: var(--whiteCeti);
+    color: var(--color-black);
+}
+
+input[type="checkbox"] {
+    width: auto;
+    height: auto;
+    margin-right: 8px;
+}
+
+.forgot-password {
+    font-family: var(--font-rubik);
+    font-size: 14px;
+    color: var(--blueCeti);
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.btnLogin {
     background: var(--orangeCeti);
     border: 2px;
     border-radius: 5px;
@@ -139,8 +228,15 @@ button {
     cursor: pointer;
     font-family: var(--font-dm-sans);
     font-weight: bold;
-    width: 110%;
+    width: 100%;
     height: 45px;
     font-size: 20px;
     color: white;
+}
+
+.btnLogin:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    background-color: var(--blueCeti);
+    border-color: var(--blueCeti);
 }

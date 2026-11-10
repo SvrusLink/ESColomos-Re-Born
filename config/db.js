@@ -1,20 +1,26 @@
-import { MongoClient } from 'mongodb';
+const { MongoClient } = require('mongodb');
 
-const client = new MongoClient("mongodb+srv://a24310112_db_user:<db_password>@clusterceti.lekgoi0.mongodb.net/");
+const uri = process.env.MONGO_URI || "mongodb+srv://<usuario>:<password>@cluster.mongodb.net/?retryWrites=true&w=majority";
+const client = new MongoClient(uri);
+let dbInstance;
 
-export async function connectToMongoDB() {
+
+async function conectarDB() {
   try {
     await client.connect();
-    console.log("Conexión con MongoDB exitosa!");
-    return client;
-  } catch (err) {
-    console.dir(err);
+    dbInstance = client.db('mi_base_de_datos');
+    console.log('Conexión exitosa a MongoDB Atlas');
+  } catch (error) {
+    console.error('Error al conectar a MongoDB:', error.message);
+    process.exit(1);
   }
 }
 
-// Call this only when your application terminates
-export async function disconnectFromMongoDB() {
-  await client.close();
+function getDb() {
+  if (!dbInstance) {
+    throw new Error('La base de datos no está inicializada. Llama primero a connectDB().');
+  }
+  return dbInstance;
 }
 
-module.exports = { connectToMongoDB, disconnectFromMongoDB };
+module.exports = { conectarDB, getDb, client };

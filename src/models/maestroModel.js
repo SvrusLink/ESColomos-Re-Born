@@ -2,6 +2,17 @@ const mongoose = require('mongoose');
 
 const maestroShema = new mongoose.Schema(
     {
+        nomina:{
+            type: Number,
+            required: [true, "La nomina es obligatorio"],
+            min: [0, "La nomina no puede ser negativa"],
+            default: 0,
+            validate: {
+                validator: Number.isInteger,
+                message: "La nomina debe ser un número entero"
+            }
+        },
+
         nombre:{
             type: String,
             required: [true, "El nombre es obligatorio"],

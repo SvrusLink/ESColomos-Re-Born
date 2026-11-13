@@ -16,31 +16,26 @@ btnIngresar.addEventListener('click', async () => {
   }
 
   try {
-    const respuesta = await fetch(`/ceti/alumnos/${registro}`);
+    const respuesta = await fetch('/ceti/alumnos/auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ registro, contraseña })
+    });
 
-    if (!respuesta.ok) {
-      const errorData = await respuesta.json();
-      throw new Error(errorData.mensaje || "Alumno no encontrado");
-    }
+    const data = await respuesta.json();
 
-    const alumno = await respuesta.json();
-    console.log("Datos del backend:", alumno.registro);
-
-    try {
-      if (contraseña == alumno.password) {
-        console.log("Contraseña correcta");
-        window.location.href = './main/index.html';
-      } else {
-        alert("Contraseña incorrecta");
-        throw new Error("Contraseña incorrecta");
-      }
-
-    } catch (error) {
-      console.error(error);
+    if (respuesta.ok) {
+      console.log('Login exitoso:', data);
+      //Token?
+      window.location.href = './dashboard/index.html';
+    } else {
+      alert('Error: ' + data.mensaje);
     }
 
   } catch (error) {
-    console.error("Error en la petición:", error);
+    console.error('Error:', error);
   }
 
 });

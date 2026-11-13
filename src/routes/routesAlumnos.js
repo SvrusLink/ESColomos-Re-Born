@@ -1,7 +1,9 @@
-const express = require("express");
+const express = require('express');
 const router = express.Router();
+const bcrypt = require('bcryptjs');
+
 const { getDb } = require('../../config/db');
-const Alumno = require("../models/alumnoModel");
+const Alumno = require('../models/alumnoModel');
 
 router.get("/", async (req, res) => {
   try {
@@ -46,6 +48,7 @@ router.post("/", async (req, res) => {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
     const nuevoAlumno = new Alumno(req.body);
+    nuevoAlumno.password = await bcrypt.hash(nuevoAlumno.password, 10);
     const resultado = await coleccion.insertOne(nuevoAlumno);
 
     return res.status(201).json({
@@ -120,6 +123,32 @@ try {
   } catch (error) {
     console.error('Error al actualizar alumno por registro:', error);
     res.status(500).json({ error: 'Hubo un error en el servidor al intentar actualizar' });
+  }
+});
+
+router.post("/auth", async (req, res) => {
+try {
+    const { registro, contraseña } = req.body;
+
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+
+    const alumno = await coleccion.findOne({ registro: registro });
+    if (!alumno) {
+      return res.status(401).json({ mensaje: 'Registro incorrecto' });
+    }
+
+    const esValida = await bcrypt.compare(contraseña, alumno.password);
+
+    if (!esValida) {
+      return res.status(401).json({ mensaje: 'Contraseña incorrecta' });
+    }
+
+    res.status(200).json({ mensaje: 'Login exitoso', alumno: { nombre: alumno.nombre, registro: alumno.registro } });
+
+  } catch (error) {
+    console.error('Error en el login:', error);
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 });
 

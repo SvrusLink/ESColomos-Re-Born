@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>EsColomos</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+
+        <script src="app.js" defer></script>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="./global.css" />
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li class="logoNav">
+                    <a>
+                        <img src="../img/logoNavBar.png" alt="Logo">
+                    </a>
+                </li>
+                <li>Pagos</li>
+                <li>Calificaciones</li>
+                <li>Trámites</li>
+                <li>Horario</li>
+            </ul>
+        </nav>
+
+        <main class="banner">
+            <section class="banner-content">
+                <div class="avatar">
+                    <img id="fotoUser" src="../img/logoCeti.png">
+                </div>"
+                <div class="user-info">
+                    <h1 id="nombreUser">Nombre del Usuario</h1>
+                    <p id="registroUser">Registro del Usuario</p>
+                </div>
+                <button class="editarBanner">Editar banner</button>
+            </section>
+
+            <div class="dashboard-container">
+                <div class="left-column">
+                    <div class="card-box">
+                        <h2>Datos Personales</h2>
+                    </div>
+
+                    <div class="mini-card">
+                        <div class="credit-card">
+                            <h3>Créditos</h3>
+                            <p id="creditosUser">--0</p>
+                        </div>
+
+                        <div class="gpa-card">
+                            <h3>Promedio</h3>
+                            <p id="promedioUser">--0</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="right-column">
+                    <div class="card-box-avisos">
+                        <div class="avisos-header">
+                            <h2>Avisos</h2>
+                            <button class="filtrar">Filtrar</button>
+                        </div>  
+                    </div>
+                </div>
+
+        </main>
+        <script src="./app.js"></script>
+    </body>
+</html>

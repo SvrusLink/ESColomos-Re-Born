@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: DM Sans, Arial, sans-serif;
+}
+
+body{
+    background: #fdfcfc;
+    background-image: url('../img/fondoPag.jpg');
+}
+
+nav{
+    background-color: #0072bc;
+    padding: 0px 40px;
+    height: 70px;
+    width: 100%;
+}
+
+nav ul{
+   list-style: none;
+    height: 100%;
+    display: flex;
+    align-items: center; 
+    gap: 35px;
+    margin: 0;      
+    padding: 0;
+}
+
+nav ul li{
+    color: #fdfcfc;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+nav ul li:hover{
+    color: var(--orangeCeti);
+    text-decoration: underline;
+}
+
+.logoNav img{
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.banner-content {
+    background-color: #e2e8f0;
+    padding: 25px 50px;       
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;              
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-right: 20px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info h1 {
+    font-size: 24px;
+    color: #1a202c;
+    margin-bottom: 4px;
+}
+
+.user-info p {
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.editarBanner {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    background-color: #cbd5e1;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+}
+
+.editarBanner:hover {
+    background-color: #94a3b8;
+}
+
+.dashboard-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 30px;
+    margin: 30px 0; 
+    padding: 0 50px;
+}
+
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-box {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    min-height: 250px; 
+}
+
+.card-box h2 {
+    background-color: #f97316;
+    color: white;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mini-card {
+    display: flex;
+    gap: 20px;
+}
+
+.credit-card, .gpa-card {
+    background: white;
+    flex: 1;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.credit-card h3, .gpa-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.credit-card p, .gpa-card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.card-box-avisos {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    min-height: 340px;
+}
+
+.avisos-header {
+    background-color: #f97316;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.avisos-header h2 {
+    color: white;
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.filtrar {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.filtrar:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+

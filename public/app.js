@@ -3,8 +3,8 @@ const formReg = document.getElementById('reg');
 const formPass = document.getElementById('pass');
 
 function login() {
-    const textoIngresado = formReg.value;
-  
+  const textoIngresado = formReg.value;
+
   console.log("El texto es:", textoIngresado);
 }
 

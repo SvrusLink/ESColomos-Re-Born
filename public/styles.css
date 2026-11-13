@@ -20,7 +20,7 @@ body {
     pointer-events: none;
 
     /*imagen de la de gobierno */
-    background-image: url('../img/fondoPag.jpg');
+    background-image: url('./img/fondoPag.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -196,6 +196,7 @@ input {
 }
 
 input:focus {
+    transition: 0.2s;
     outline: none;
     border-color: var(--orangeCeti);
     background-color: var(--whiteCeti);
@@ -235,8 +236,9 @@ input[type="checkbox"] {
 }
 
 .btnLogin:hover {
+    transition: 0.4s;
     cursor: pointer;
-    transform: scale(1.05);
+    transform: scale(1.04);
     background-color: var(--blueCeti);
     border-color: var(--blueCeti);
 }

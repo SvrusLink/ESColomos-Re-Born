@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { getDb } = require('../../config/db');
-//const Alumno = require("../models/alumnoModel");
+const Alumno = require("../models/alumnoModel");
 
 router.get("/", async (req, res) => {
   try {
@@ -16,6 +16,110 @@ router.get("/", async (req, res) => {
     return res.status(500).json({
       mensaje: "Error al consultar los alumnos"
     });
+  }
+});
+
+router.get("/:registro", async (req, res) => {
+  try {
+    const db = getDb();
+    const reg = parseInt(req.params.registro);
+    const coleccion = db.collection('Alumnos');
+    const alumno = await coleccion.findOne({ registro: reg });
+
+    if (!alumno) {
+      return res.status(404).json({ mensaje: 'No existe un alumno con esa matrícula' });
+    }
+
+    res.status(200).json(alumno);
+
+  } catch (error) {
+    console.error("Error al consultar el alumno", error.message);
+
+    return res.status(500).json({
+      mensaje: "Error al consultar al alumno"
+    });
+  }
+});
+
+router.post("/", async (req, res) => {
+  try {
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+    const nuevoAlumno = new Alumno(req.body);
+    const resultado = await coleccion.insertOne(nuevoAlumno);
+
+    return res.status(201).json({
+      mensaje: "Alumno registrado correctamente",
+      producto: resultado
+    });
+
+  } catch (error) {
+    if (
+      error.name === "ValidationError" ||
+      error.name === "CastError"
+    ) {
+      return res.status(400).json({
+        mensaje: "Los datos del Alumno no son válidos",
+        detalle: error.message
+      });
+    }
+
+    console.error("Error al registrar Alumno:", error.message);
+
+    return res.status(500).json({
+      mensaje: "Error al registrar al Alumno"
+    });
+  }
+});
+
+router.delete("/:registro", async (req, res) => {
+  try {
+    const db = getDb();
+    const reg = req.params.registro;
+    const coleccion = db.collection('Alumnos');
+    const alumno = await coleccion.deleteOne({ registro: reg });
+
+    if (!alumno) {
+      return res.status(404).json({ mensaje: 'No existe un alumno con esa matrícula' });
+    }
+
+    res.status(200).json(alumno);
+
+  } catch (error) {
+    console.error("Error al eliminar el alumno", error.message);
+
+    return res.status(500).json({
+      mensaje: "Error al eliminar al alumno"
+    });
+  }
+});
+
+router.put("/:registro", async (req, res) => {
+try {
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+    const reg = req.params.registro;
+    const nuevosDatos = req.body;
+    const filtro = { registro: reg };
+    const actualizacion = { $set: nuevosDatos };
+    const resultado = await coleccion.updateOne(filtro, actualizacion);
+
+    if (resultado.matchedCount === 0) {
+      return res.status(404).json({ mensaje: 'No se encontró ningún Alumno con ese registro' });
+    }
+
+    if (resultado.modifiedCount === 0) {
+      return res.status(200).json({ mensaje: 'Los datos ingresados fueron iguales y el Alumno no fue actualizado' });
+    }
+
+    res.status(200).json({ 
+      mensaje: 'Alumno actualizado correctamente',
+      cambios: resultado.modifiedCount
+    });
+
+  } catch (error) {
+    console.error('Error al actualizar alumno por registro:', error);
+    res.status(500).json({ error: 'Hubo un error en el servidor al intentar actualizar' });
   }
 });
 

@@ -3,14 +3,10 @@ const mongoose = require('mongoose');
 const alumnoSchema = new mongoose.Schema(
     {
         registro:{
-            type: Number,
+            type: String,
             required: [true, "El registro es obligatorio"],
             min: [0, "El registro no puede ser negativo"],
             default: 0,
-            validate: {
-                validator: Number.isInteger,
-                message: "El registro debe ser un número entero"
-            }
         },
 
         nombre: {

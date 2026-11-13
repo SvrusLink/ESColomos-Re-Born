@@ -22,7 +22,7 @@ router.get("/", async (req, res) => {
 router.get("/:registro", async (req, res) => {
   try {
     const db = getDb();
-    const reg = parseInt(req.params.registro);
+    const reg = req.params.registro;
     const coleccion = db.collection('Alumnos');
     const alumno = await coleccion.findOne({ registro: reg });
 

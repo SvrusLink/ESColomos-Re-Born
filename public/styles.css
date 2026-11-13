@@ -20,10 +20,12 @@ body {
     pointer-events: none;
 
     /*imagen de la de gobierno */
-    background-image: url('./img/fondoPag.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-image:
+        linear-gradient(to right, transparent 85%, var(--whiteCeti) 100%),
+        url('./img/fondoPag.jpg');
 }
 
 .blueRing1 {
@@ -107,14 +109,14 @@ body {
 /*formulario*/
 
 .terminal-container {
-    margin-right: 10%;
+    margin-right: 12%;
     padding: 20px;
     border-radius: 8px;
     width: 420px;
     max-width: 90%;
     border-radius: 8px;
     z-index: 2;
-    
+
 }
 
 .logo-container {
@@ -183,10 +185,10 @@ body {
 
 input {
     background: var(--grayCeti);
-    color: var(--color-black, #000); 
+    color: var(--color-black, #000);
     border-radius: 5px;
     border: 2px solid var(--blueCeti);
-    width: 100%; 
+    width: 100%;
     height: 45px;
     padding: 10px;
     margin-top: 5px;

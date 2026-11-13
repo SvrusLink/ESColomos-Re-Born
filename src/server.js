@@ -6,11 +6,12 @@ const { conectarDB, getDb } = require('../config/db');
 const app = express();
 const PORT = process.env.PORT;
 const rutasAlumnos = require('./routes/routesAlumnos');
-const path = require('path');
+const rutasMaestros = require('./routes/routesMaestro');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public/login')));
 app.use('/ceti/alumnos', rutasAlumnos);
+app.use('/ceti/maestros', rutasMaestros);
 
 app.get("/", (req, res) => {
   res.json({

@@ -7,10 +7,12 @@ const app = express();
 const PORT = process.env.PORT;
 const path = require('path');
 const rutasAlumnos = require('./routes/routesAlumnos');
+const rutasMaestros = require('./routes/routesMaestro');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 app.use('/ceti/alumnos', rutasAlumnos);
+app.use('/ceti/maestros', rutasMaestros);
 
 app.get("/", (req, res) => {
   res.json({

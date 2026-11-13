@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const maestroShema = new mongoose.Schema(
+const maestroSchema = new mongoose.Schema(
     {
         nomina:{
             type: Number,
@@ -74,6 +74,6 @@ const maestroShema = new mongoose.Schema(
 
 module.exports = mongoose.model(
     "Maestro",
-    maestroShema,
+    maestroSchema,
     "maestros"
 );

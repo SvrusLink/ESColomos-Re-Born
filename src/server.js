@@ -4,14 +4,13 @@ const express = require("express");
 const { conectarDB, getDb } = require('../config/db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const rutas = require('./routes/routes');
+const PORT = process.env.PORT;
 const path = require('path');
+const rutasAlumnos = require('./routes/routesAlumnos');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
-app.use('/ceti/alumnos', rutas);
-app.use(express.json());
+app.use('/ceti/alumnos', rutasAlumnos);
 
 app.get("/", (req, res) => {
   res.json({

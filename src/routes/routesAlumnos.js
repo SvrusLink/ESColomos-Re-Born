@@ -1,18 +1,15 @@
 const express = require("express");
-const Alumno = require("../models/alumnoModel");
-
 const router = express.Router();
+const { getDb } = require('../../config/db');
+//const Alumno = require("../models/alumnoModel");
 
 router.get("/", async (req, res) => {
   try {
-    const alumnos = await Alumno.find().sort({
-      createdAt: -1
-    });
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+    const listaAlumnos = await coleccion.find({}).toArray();
+    res.status(200).json(listaAlumnos);
 
-    return res.status(200).json({
-      total: alumnos.length,
-      alumnos
-    });
   } catch (error) {
     console.error("Error al consultar alumnos:", error.message);
 

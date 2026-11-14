@@ -29,6 +29,7 @@ btnIngresar.addEventListener('click', async () => {
     if (respuesta.ok) {
       console.log('Login exitoso:', data);
       localStorage.setItem('token', data.token);
+      localStorage.setItem('registroAlumno', data.alumno.registro); 
       window.location.href = './dashboard/dashboard.html';
     } else {
       alert('Error: ' + data.mensaje);

@@ -151,9 +151,12 @@ router.post("/auth", async (req, res) => {
       { expiresIn: '1h' }
     );
 
+    const { password, ...datosAlumnos} = alumno;
+
     res.status(200).json({
       mensaje: 'Login exitoso',
-      token: token
+      token,
+      alumno: datosAlumnos
     });
 
   } catch (error) {

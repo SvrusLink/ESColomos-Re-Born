@@ -1,6 +1,6 @@
 token = localStorage.getItem('token');
 
-if (token) {
+if (!token) {
     window.location.href = '../';
     console.log("No hay token")
 }

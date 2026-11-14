@@ -7,7 +7,12 @@
 
 body{
     background: #fdfcfc;
-    background-image: url('../img/fondoPag.jpg');
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('../img/fondoPag.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
 }
 
 nav{

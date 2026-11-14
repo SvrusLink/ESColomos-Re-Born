@@ -238,9 +238,9 @@ input[type="checkbox"] {
 }
 
 .btnLogin:hover {
-    transition: 0.4s;
+    transition: 0.3s;
     cursor: pointer;
-    transform: scale(1.04);
+    transform: scale(1.02);
     background-color: var(--blueCeti);
     border-color: var(--blueCeti);
 }

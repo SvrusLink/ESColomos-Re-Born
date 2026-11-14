@@ -28,8 +28,8 @@ btnIngresar.addEventListener('click', async () => {
 
     if (respuesta.ok) {
       console.log('Login exitoso:', data);
-      //Token?
-      window.location.href = './dashboard/index.html';
+      localStorage.setItem('token', data.token);
+      window.location.href = './dashboard/dashboard.html';
     } else {
       alert('Error: ' + data.mensaje);
     }

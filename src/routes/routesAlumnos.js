@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
@@ -98,7 +99,7 @@ router.delete("/:registro", async (req, res) => {
 });
 
 router.put("/:registro", async (req, res) => {
-try {
+  try {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
     const reg = req.params.registro;
@@ -115,7 +116,7 @@ try {
       return res.status(200).json({ mensaje: 'Los datos ingresados fueron iguales y el Alumno no fue actualizado' });
     }
 
-    res.status(200).json({ 
+    res.status(200).json({
       mensaje: 'Alumno actualizado correctamente',
       cambios: resultado.modifiedCount
     });
@@ -127,7 +128,7 @@ try {
 });
 
 router.post("/auth", async (req, res) => {
-try {
+  try {
     const { registro, contraseña } = req.body;
 
     const db = getDb();
@@ -144,7 +145,16 @@ try {
       return res.status(401).json({ mensaje: 'Contraseña incorrecta' });
     }
 
-    res.status(200).json({ mensaje: 'Login exitoso', alumno: { nombre: alumno.nombre, registro: alumno.registro } });
+    const token = jwt.sign(
+      { id: alumno.registro, rol: "alumno" },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+
+    res.status(200).json({
+      mensaje: 'Login exitoso',
+      token: token
+    });
 
   } catch (error) {
     console.error('Error en el login:', error);

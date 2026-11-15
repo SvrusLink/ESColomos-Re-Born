@@ -6,8 +6,15 @@ const jwt = require('jsonwebtoken');
 const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
 const { ObjectId } = require('mongodb');
+const { verificarToken } = require('../../middleware/auth');
 
-router.get("/", async (req, res) => {
+router.get("/", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    return res.status(403).json({
+      mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  }
+
   try {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
@@ -45,7 +52,13 @@ router.get("/:registro", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", verificarToken, async (req, res) => {
+    if (req.usuario.rol = "alumno") {
+    return res.status(403).json({
+      mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  }
+
   try {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
@@ -77,7 +90,13 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.delete("/:registro", async (req, res) => {
+router.delete("/:registro", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    return res.status(403).json({
+      mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  }
+
   try {
     const db = getDb();
     const reg = req.params.registro;
@@ -99,7 +118,13 @@ router.delete("/:registro", async (req, res) => {
   }
 });
 
-router.put("/:registro", async (req, res) => {
+router.put("/:registro", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    return res.status(403).json({
+      mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  }
+
   try {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
@@ -149,10 +174,10 @@ router.post("/auth", async (req, res) => {
     const token = jwt.sign(
       { id: alumno.registro, rol: "alumno" },
       process.env.JWT_SECRET,
-      { expiresIn: '1h' }
+      { expiresIn: '15m' }
     );
 
-    const { password, ...datosAlumnos} = alumno;
+    const { password, ...datosAlumnos } = alumno;
 
     res.status(200).json({
       mensaje: 'Login exitoso',
@@ -166,8 +191,8 @@ router.post("/auth", async (req, res) => {
   }
 });
 
-router.get("/:registro/horario", async (req, res) =>{
-  try{
+router.get("/:registro/horario", async (req, res) => {
+  try {
     const db = getDb();
     const reg = req.params.registro;
     const coleccion = db.collection('Alumnos');
@@ -175,17 +200,17 @@ router.get("/:registro/horario", async (req, res) =>{
 
     const alumno = await coleccion.findOne({ registro: reg });
 
-    if(!alumno){
+    if (!alumno) {
       return res.status(404).json({
         mensaje: "Alumno no encontrado"
       });
     }
 
-    const modulos = await coleccionMod.find({ grupo: alumno.grupo}).toArray();
+    const modulos = await coleccionMod.find({ grupo: alumno.grupo }).toArray();
 
     const horario = [];
 
-    for(const mod of modulos){
+    for (const mod of modulos) {
       const materia = await db.collection('Materias').findOne({ _id: mod.materia });
       const maestro = await db.collection('Maestros').findOne({ _id: mod.maestro });
 
@@ -201,7 +226,7 @@ router.get("/:registro/horario", async (req, res) =>{
     }
     res.status(200).json({ grupo: alumno.grupo, horario });
 
-  }catch(error){
+  } catch (error) {
     console.error('Error all obtener horario', error);
     res.status(500).json({
       error: 'Error interno del servidor'

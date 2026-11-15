@@ -19,7 +19,7 @@ async function obtenerDatosProtegidos() {
         
         if (respuesta.status === 401 || respuesta.status === 403) {
             alert('Tu sesión ha expirado o no tienes permisos');
-            localStorage.removeItem('token'); // Borramos el token inválido
+            localStorage.removeItem('token');
             localStorage.removeItem('registroAlumno'); 
             window.location.href = '/login.html';
             return;

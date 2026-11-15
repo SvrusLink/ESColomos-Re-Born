@@ -174,7 +174,7 @@ router.post("/auth", async (req, res) => {
     const token = jwt.sign(
       { id: alumno.registro, rol: "alumno" },
       process.env.JWT_SECRET,
-      { expiresIn: '15m' }
+      { expiresIn: '30m' }
     );
 
     const { password, ...datosAlumnos } = alumno;

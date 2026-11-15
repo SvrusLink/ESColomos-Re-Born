@@ -22,16 +22,9 @@ const materiaSchema = new mongoose.Schema(
             trim: true
         },
 
-        password: {
+        turno: {
             type: String,
-            required: [true, 'La contraseña es obligatoria'],
-            trim: true,
-            minlength: [8, 'La contraseña debe tener al menos 8 caracteres'],
-        },
-
-        estado:{
-            type: String,
-            required: [true, 'El estado es obligatorio'],
+            required: [true, 'El turno es obligatorio'],
             trim: true
         },
 
@@ -47,7 +40,13 @@ const materiaSchema = new mongoose.Schema(
             required: [true, 'La especialidad es obligatoria'], 
             trim: true,
             default: 'Ninguna'
-        }
+        },
+
+        maestro_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Maestro',
+            required: [true, 'El ID del maestro es obligatorio']
+        },
 
     });
 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EsColomos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+            <ul>
+                <li class="logoNav">
+                    <a>
+                        <a href="dashboard.html">
+                        <img src="../img/logoNavBar.png" alt="Logo">
+                    </a>
+                </li>
+                <li>Pagos</li>
+                <li>Calificaciones</li>
+                <li>Trámites</li>
+                <li>Horario</li>
+            </ul>
+        </nav>
+        
+    <main class="container">
+        <section class="card">
+        <div class="header-horario">
+            <h1>Mi Horario</h1>
+            <p id="infoGrupo">Cargando grupo...</p>
+        </div>
+
+        <p id="estadoHorario">Consultando horario...</p>
+
+        <div class="tabla-wrapper">
+            <table>
+            <thead>
+                <tr>
+                <th>Día</th>
+                <th>Hora inicio</th>
+                <th>Hora salida</th>
+                <th>Materia</th>
+                <th>Maestro</th>
+                <th>Aula</th>
+                <th>Tipo</th>
+                </tr>
+            </thead>
+            <tbody id="bodyHorario"></tbody>
+            </table>
+        </div>
+        </section>
+    </main>
+    <script src="horario.js"></script>
+</body>
+</html>

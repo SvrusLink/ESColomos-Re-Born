@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 
 const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
+const { ObjectId } = require('mongodb');
 
 router.get("/", async (req, res) => {
   try {
@@ -162,6 +163,49 @@ router.post("/auth", async (req, res) => {
   } catch (error) {
     console.error('Error en el login:', error);
     res.status(500).json({ error: 'Error interno del servidor' });
+  }
+});
+
+router.get("/:registro/horario", async (req, res) =>{
+  try{
+    const db = getDb();
+    const reg = req.params.registro;
+    const coleccion = db.collection('Alumnos');
+    const coleccionMod = db.collection('Modulos');
+
+    const alumno = await coleccion.findOne({ registro: reg });
+
+    if(!alumno){
+      return res.status(404).json({
+        mensaje: "Alumno no encontrado"
+      });
+    }
+
+    const modulos = await coleccionMod.find({ grupo: alumno.grupo}).toArray();
+
+    const horario = [];
+
+    for(const mod of modulos){
+      const materia = await db.collection('Materias').findOne({ _id: mod.materia });
+      const maestro = await db.collection('Maestros').findOne({ _id: mod.maestro });
+
+      horario.push({
+        dia: mod.dia,
+        hora_inicio: mod.hora_inicio,
+        hora_salida: mod.hora_salida,
+        aula: mod.aula,
+        materia: materia ? materia.nombre : 'Sin materia',
+        maestro: maestro ? `${maestro.nombre} ${maestro.apellido}` : 'Sin maestro',
+        tipo: mod.tipo
+      });
+    }
+    res.status(200).json({ grupo: alumno.grupo, horario });
+
+  }catch(error){
+    console.error('Error all obtener horario', error);
+    res.status(500).json({
+      error: 'Error interno del servidor'
+    });
   }
 });
 

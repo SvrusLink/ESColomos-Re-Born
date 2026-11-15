@@ -2,6 +2,18 @@ const mongoose = require('mongoose');
 
 const moduloSchema = new mongoose.Schema(
     {
+        materia_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Materia',
+            required: [true, 'El ID de la materia es obligatorio']
+        },
+
+        maestro_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Maestro',
+            required: [true, 'El ID del maestro es obligatorio']
+        },
+        
         aula: {
             type: String,
             required: [true, 'El aula es obligatoria'],

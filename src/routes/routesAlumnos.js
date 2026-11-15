@@ -129,6 +129,7 @@ router.put("/:registro", verificarToken, async (req, res) => {
     const db = getDb();
     const coleccion = db.collection('Alumnos');
     const reg = req.params.registro;
+    req.body.password = await bcrypt.hash(req.body.password, 10);
     const nuevosDatos = req.body;
     const filtro = { registro: reg };
     const actualizacion = { $set: nuevosDatos };

@@ -8,10 +8,18 @@ const Alumno = require('../models/alumnoModel');
 const { ObjectId } = require('mongodb');
 const { verificarToken } = require('../../middleware/auth');
 
+
+
 router.get("/", verificarToken, async (req, res) => {
   if (req.usuario.rol = "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
     });
   }
 
@@ -53,9 +61,15 @@ router.get("/:registro", async (req, res) => {
 });
 
 router.post("/", verificarToken, async (req, res) => {
-    if (req.usuario.rol = "alumno") {
+  if (req.usuario.rol = "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
     });
   }
 
@@ -95,6 +109,12 @@ router.delete("/:registro", verificarToken, async (req, res) => {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
     });
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
+    });
   }
 
   try {
@@ -122,6 +142,12 @@ router.put("/:registro", verificarToken, async (req, res) => {
   if (req.usuario.rol = "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
+    });
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
     });
   }
 

@@ -335,3 +335,118 @@ nav ul li a:hover{
 	text-align: center;
 	box-sizing: border-box;
 }
+
+/*tabla del horarioooooo css*/
+.horario {
+    max-width: 1600px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.horario-info{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.horario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--orangeCeti);
+    color: var(--whiteCeti);
+    padding: 8px 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+.horario-titulo {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.infoGrupo {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#estadoHorario {
+    margin: 10px 0;
+    text-align: center;
+    color: #555;
+}
+
+.btn-imprimir {
+    background-color: #0aa6a6;
+    color: var(--whiteCeti);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-imprimir:hover {
+    opacity: 0.85;
+}
+
+.horario-cuerpo {
+    background-color: #fafafa;
+    border-radius: 0 0 8px 8px;
+    overflow-x: auto;
+}
+
+.tabla-horario {
+    width: 100%;
+    min-width: 700px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px 0;
+}
+
+.tabla-horario thead th {
+    background-color: #d9d9d9;
+    color: #333;
+    height: 55px;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+
+.tabla-horario .col-hora {
+    width: 65px;
+    background: transparent;
+    border-right: 6px solid var(--orangeCeti);
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    text-align: center;
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+.tabla-horario td {
+    height: 70px;
+    padding: 6px;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabla-horario td:not(:empty) {
+    background-color: #e8f1fa;
+    border-left: 4px solid var(--blueCeti);
+    border-radius: 6px;
+}
+
+/* al imprimir, oculta el botón */
+@media print {
+    .btn-imprimir {
+        display: none;
+    }
+}

@@ -1,3 +1,56 @@
+const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+
+function normalizarDia(dia) {
+  return (dia || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function recortarHora(hora) {
+  return (hora || '').slice(0, 5);
+}
+
+function crearHorario(clases, bodyHorario){
+  const horas =[...new Set(clases.map((c) => recortarHora(c.hora_inicio)))].sort();
+  bodyHorario.innerHTML = '';
+
+  horas.forEach((hora) =>{
+    const fila = document.createElement('tr');
+
+    const celdaHora = document.createElement('th');
+    celdaHora.scope = 'row';
+    celdaHora.className = 'col-hora';
+    celdaHora.textContent = hora;
+    fila.appendChild(celdaHora);
+
+    DIAS.forEach((dia) => {
+      const celda = document.createElement('td');
+      const clase = clases.find((c) => normalizarDia(c.dia) === dia && recortarHora(c.hora_inicio) === hora);
+
+      if (clase) {
+        celda.classList.add('ocupada');
+
+        const materia = document.createElement('strong');
+        materia.textContent = clase.materia || 'Sin materia';
+
+        const maestro = document.createElement('small');
+        maestro.textContent = clase.maestro || 'Sin maestro';
+
+        const aula = document.createElement('small');
+        aula.textContent = `Aula ${clase.aula || '-'}`;
+
+        celda.append(materia, document.createElement('br'), maestro, document.createElement('br'), aula);
+      }
+      fila.appendChild(celda);
+  });
+
+  bodyHorario.appendChild(fila);
+});
+
+}
+
 async function cargarHorario() {
   const token = localStorage.getItem('token');
   const registro = localStorage.getItem('registroAlumno');
@@ -35,21 +88,7 @@ async function cargarHorario() {
     }
 
     estadoHorario.textContent = '';
-    bodyHorario.innerHTML = '';
-
-    data.horario.forEach((clase) => {
-      const fila = document.createElement('tr');
-      fila.innerHTML = `
-        <td>${clase.dia || '-'}</td>
-        <td>${clase.hora_inicio || '-'}</td>
-        <td>${clase.hora_salida || '-'}</td>
-        <td>${clase.materia || 'Sin materia'}</td>
-        <td>${clase.maestro || 'Sin maestro'}</td>
-        <td>${clase.aula || '-'}</td>
-        <td>${clase.tipo || '-'}</td>
-      `;
-      bodyHorario.appendChild(fila);
-    });
+    crearHorario(data.horario, bodyHorario);
   } catch (error) {
     console.error('Error al cargar horario:', error);
     estadoHorario.textContent = 'Error de conexión al obtener el horario.';

@@ -2,12 +2,18 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-
+const nodemailer = require('nodemailer');
 const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
 const { ObjectId } = require('mongodb');
 const { verificarToken } = require('../../middleware/auth');
-
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
 
 
 router.get("/", verificarToken, async (req, res) => {
@@ -180,6 +186,36 @@ router.put("/:registro", verificarToken, async (req, res) => {
   }
 });
 
+router.patch("/:registro", async (req, res) => {
+  try {
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+    const reg = req.params.registro;
+    req.body.password = await bcrypt.hash(req.body.password, 10);
+    const nuevosDatos = req.body;
+    const filtro = { registro: reg };
+    const actualizacion = { $set: nuevosDatos };
+    const resultado = await coleccion.updateOne(filtro, actualizacion);
+
+    if (resultado.matchedCount === 0) {
+      return res.status(404).json({ mensaje: 'No se encontró ningún Alumno con ese registro' });
+    }
+
+    if (resultado.modifiedCount === 0) {
+      return res.status(200).json({ mensaje: 'Los datos ingresados fueron iguales y el Alumno no fue actualizado' });
+    }
+
+    res.status(200).json({
+      mensaje: 'Alumno actualizado correctamente',
+      cambios: resultado.modifiedCount
+    });
+
+  } catch (error) {
+    console.error('Error al actualizar alumno por registro:', error);
+    res.status(500).json({ error: 'Hubo un error en el servidor al intentar actualizar' });
+  }
+});
+
 router.post("/auth", async (req, res) => {
   try {
     const { registro, contraseña } = req.body;
@@ -258,6 +294,39 @@ router.get("/:registro/horario", async (req, res) => {
     res.status(500).json({
       error: 'Error interno del servidor'
     });
+  }
+});
+
+router.post('/mail', async (req, res) => {
+  const { to, subject, } = req.body;
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; text-align: center; padding: 40px 20px; background-color: #f9f9f9;">
+      <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="color: #333;">Reestablecer Contraseña</h2>
+        <p style="color: #555; font-size: 16px;">Este correo fue solicitado por el alumno para reestablecer la contraseña.</p>
+        
+        <a href="http://localhost:3000/recover/uppassword.html" style="display: inline-block; margin-top: 20px; padding: 14px 28px; background-color: #0072bc; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
+          Restablecer mi contraseña
+        </a>
+        
+        <p style="margin-top: 30px; color: #999; font-size: 13px;">Este enlace expirará en 24 horas.</p>
+      </div>
+    </div>
+  `;
+
+  try {
+    const info = await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: to,
+      subject: subject,
+      html: htmlBody
+    });
+
+    res.status(200).json({ message: 'Correo enviado con éxito', id: info.messageId });
+  } catch (error) {
+    console.error("Error enviando correo:", error);
+    res.status(500).json({ message: 'Error interno al enviar el correo', error: error.toString() });
   }
 });
 

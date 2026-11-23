@@ -1,11 +1,11 @@
 const btnRecover = document.getElementById('btnRecover');
-const formReg = document.getElementById('reg');
-const formVerReg = document.getElementById('verReg');
+const formPass = document.getElementById('pass');
+const formVerPass = document.getElementById('verPass');
 const registro = localStorage.getItem('registroAlumnoNuevaContraseñaVerfiificacion');
 
 btnRecover.addEventListener('click', async () => {
-  const password = formReg.value;
-  const newPassword = formVerReg.value;
+  const password = formPass.value;
+  const newPassword = formVerPass.value;
 
   if (!registro) {
     window.location.href = '../';

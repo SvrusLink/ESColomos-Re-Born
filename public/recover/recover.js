@@ -11,7 +11,7 @@ btnRecover.addEventListener('click', async () => {
 
   const payload = {
     to: `a${registro}@ceti.mx`,
-    subject: "Hola desde la web"
+    subject: "Recuperacion de Contraseña - EsColomos ReBorn"
   };
 
   try {

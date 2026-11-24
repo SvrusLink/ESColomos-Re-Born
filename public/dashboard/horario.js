@@ -1,3 +1,12 @@
+const token = localStorage.getItem('token');
+const registro = localStorage.getItem('registroAlumno');
+
+
+if (!token) {
+  window.location.href = '../';
+  console.log("No hay token")
+}
+
 const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 
 function normalizarDia(dia) {
@@ -12,11 +21,11 @@ function recortarHora(hora) {
   return (hora || '').slice(0, 5);
 }
 
-function crearHorario(clases, bodyHorario){
-  const horas =[...new Set(clases.map((c) => recortarHora(c.hora_inicio)))].sort();
+function crearHorario(clases, bodyHorario) {
+  const horas = [...new Set(clases.map((c) => recortarHora(c.hora_inicio)))].sort();
   bodyHorario.innerHTML = '';
 
-  horas.forEach((hora) =>{
+  horas.forEach((hora) => {
     const fila = document.createElement('tr');
 
     const celdaHora = document.createElement('th');
@@ -44,22 +53,14 @@ function crearHorario(clases, bodyHorario){
         celda.append(materia, document.createElement('br'), maestro, document.createElement('br'), aula);
       }
       fila.appendChild(celda);
-  });
+    });
 
-  bodyHorario.appendChild(fila);
-});
+    bodyHorario.appendChild(fila);
+  });
 
 }
 
 async function cargarHorario() {
-  const token = localStorage.getItem('token');
-  const registro = localStorage.getItem('registroAlumno');
-
-  if (!token || !registro) {
-    window.location.href = '../index.html';
-    return;
-  }
-
   const infoGrupo = document.getElementById('infoGrupo');
   const estadoHorario = document.getElementById('estadoHorario');
   const bodyHorario = document.getElementById('bodyHorario');
@@ -75,7 +76,12 @@ async function cargarHorario() {
 
     const data = await respuesta.json();
 
-    if (!respuesta.ok) {
+    if (respuesta.status == 403) {
+      console.log("Token expirado")
+      localStorage.removeItem('token');
+      localStorage.removeItem('registroAlumno');
+      window.location.href = '../';
+    } else if (!respuesta.ok) {
       estadoHorario.textContent = data.mensaje || 'No se pudo cargar el horario.';
       return;
     }

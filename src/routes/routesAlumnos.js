@@ -254,7 +254,17 @@ router.post("/auth", async (req, res) => {
   }
 });
 
-router.get("/:registro/horario", async (req, res) => {
+router.get("/:registro/horario", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    console.log("Usuario alumno")
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
+    });
+  }
+
   try {
     const db = getDb();
     const reg = req.params.registro;
@@ -290,7 +300,56 @@ router.get("/:registro/horario", async (req, res) => {
     res.status(200).json({ grupo: alumno.grupo, horario });
 
   } catch (error) {
-    console.error('Error all obtener horario', error);
+    console.error('Error al obtener horario', error);
+    res.status(500).json({
+      error: 'Error interno del servidor'
+    });
+  }
+});
+
+router.get("/:registro/materias", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    console.log("Usuario alumno")
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
+    });
+  }
+
+  try {
+    const db = getDb();
+    const reg = req.params.registro;
+    const coleccion = db.collection('Alumnos');
+    const coleccionMod = db.collection('Modulos');
+
+    const alumno = await coleccion.findOne({ registro: reg });
+
+    if (!alumno) {
+      return res.status(404).json({
+        mensaje: "Alumno no encontrado"
+      });
+    }
+
+    const modulos = await coleccionMod.find({ grupo: alumno.grupo }).toArray();
+
+    const materias = [];
+
+    for (const mod of modulos) {
+      const materia = await db.collection('Materias').findOne({ _id: mod.materia });
+      const maestro = await db.collection('Maestros').findOne({ _id: mod.maestro });
+
+      materias.push({
+        materia: materia ? materia.nombre : 'Sin materia',
+        maestro: maestro ? `${maestro.nombre} ${maestro.apellido}` : 'Sin maestro',
+        tipo: mod.tipo
+      });
+    }
+    res.status(200).json({ grupo: alumno.grupo, materias });
+
+  } catch (error) {
+    console.error('Error al obtener materias', error);
     res.status(500).json({
       error: 'Error interno del servidor'
     });

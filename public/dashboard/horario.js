@@ -9,6 +9,18 @@ if (!token) {
 
 const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 
+const horasFijas = [
+  { inicio: '07:00', fin: '07:50', label: '7:00 - 7:50' },
+  { inicio: '07:50', fin: '08:40', label: '7:50 - 8:40' },
+  { inicio: '08:40', fin: '09:30', label: '8:40 - 9:30' },
+  { inicio: '09:30', fin: '10:20', label: '9:30 - 10:20' },
+  { inicio: '10:20', fin: '11:10', label: '10:20 - 11:10' },
+  { inicio: '11:10', fin: '12:00', label: '11:10 - 12:00' },
+  { inicio: '12:00', fin: '12:50', label: '12:00 - 12:50' },
+  { inicio: '12:50', fin: '13:40', label: '12:50 - 13:40' },
+  { inicio: '13:40', fin: '14:30', label: '13:40 - 14:30' }
+]
+
 function normalizarDia(dia) {
   return (dia || '')
     .normalize('NFD')
@@ -21,24 +33,48 @@ function recortarHora(hora) {
   return (hora || '').slice(0, 5);
 }
 
+function horaToMinutos(horaTxt) {
+  const clean = recortarHora(horaTxt);
+  const [horas, minutos] = clean.split(':').map(Number);
+
+  if(Number.isNaN(horas) || Number.isNaN(minutos)) {
+    return -1;
+  }
+
+  return horas * 60 + minutos;
+}
+
+function clasePorModulo(clase, modulo) {
+  const inicioClase = horaToMinutos(clase.hora_inicio);
+  const finClase = horaToMinutos(clase.hora_salida);
+  const inicioModulo = horaToMinutos(modulo.inicio);
+  const finModulo = horaToMinutos(modulo.fin);
+
+  if (inicioClase === -1) return false;
+
+  if (finClase === -1) {
+    return inicioClase === inicioModulo;
+  }
+
+  return inicioClase < finModulo && finClase > inicioModulo;
+}
+
 function crearHorario(clases, bodyHorario) {
-  const horas = [...new Set(clases.map((c) => recortarHora(c.hora_inicio)))].sort();
   bodyHorario.innerHTML = '';
-
-  horas.forEach((hora) => {
+  horasFijas.forEach((modulo) => {
     const fila = document.createElement('tr');
-
     const celdaHora = document.createElement('th');
+
     celdaHora.scope = 'row';
     celdaHora.className = 'col-hora';
-    celdaHora.textContent = hora;
+    celdaHora.textContent = modulo.label;
     fila.appendChild(celdaHora);
 
     DIAS.forEach((dia) => {
       const celda = document.createElement('td');
-      const clase = clases.find((c) => normalizarDia(c.dia) === dia && recortarHora(c.hora_inicio) === hora);
+      const clase = clases.find((c) => normalizarDia(c.dia) === dia && clasePorModulo(c, modulo));
 
-      if (clase) {
+      if(clase){
         celda.classList.add('ocupada');
 
         const materia = document.createElement('strong');
@@ -53,12 +89,12 @@ function crearHorario(clases, bodyHorario) {
         celda.append(materia, document.createElement('br'), maestro, document.createElement('br'), aula);
       }
       fila.appendChild(celda);
+      });
+      bodyHorario.appendChild(fila);
     });
 
-    bodyHorario.appendChild(fila);
-  });
 
-}
+  }
 
 async function cargarHorario() {
   const infoGrupo = document.getElementById('infoGrupo');

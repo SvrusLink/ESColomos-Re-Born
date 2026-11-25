@@ -307,6 +307,66 @@ router.get("/:registro/horario", verificarToken, async (req, res) => {
   }
 });
 
+router.get("/:registro/calificaciones", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    console.log("Usuario alumno")
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
+    });
+  }
+
+  try{
+    const db = getDb();
+    const reg = req.params.registro;
+    const coleccion = db.collection('Alumnos');
+    const coleccionCalif = db.collection('Calificaciones');
+
+    const alumno = await coleccion.findOne({ registro: reg });
+
+    if (!alumno) {
+      return res.status(404).json({
+        mensaje: "Alumno no encontrado"
+      });
+    }
+
+    const docsCalif = await coleccionCalif.find({alumno_id: alumno._id}).toArray();
+
+    const calificaciones = [];
+
+    for(const docs of docsCalif){
+      const materia = await db.collection('Materias').findOne({_id: docs.materia_id});
+      const maestro = materia ? await db.collection('Maestros').findOne({ _id: materia.maestro_id }) : null;
+
+      calificaciones.push({
+        materia: materia ? materia.nombre : 'Sin materia',
+        maestro: maestro ? `${maestro.nombre} ${maestro.apellido}` : 'Sin maestro',
+        califPP: docs.califPP,
+        califSP: docs.califSP,
+        califTP: docs.califTP,
+        faltaPP: docs.faltaPP,
+        faltaSP: docs.faltaSP,
+        faltaTP: docs.faltaTP,
+        califFinal: docs.califFinal
+      });
+    }
+
+    return res.status(200).json({
+      grupo: alumno.grupo,
+      calificaciones
+    });
+
+  }catch(error){
+    console.error('Error al obtener las calificaciones', error);
+    res.status(500).json({
+      error: 'Error interno del servidor'
+    });
+  }
+
+});
+
 router.get("/:registro/materias", verificarToken, async (req, res) => {
   if (req.usuario.rol = "alumno") {
     console.log("Usuario alumno")

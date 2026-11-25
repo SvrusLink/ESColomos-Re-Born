@@ -444,6 +444,154 @@ nav ul li a:hover{
     border-radius: 6px;
 }
 
+/*tabla de calificaciones css*/
+.tabla-bloque {
+    max-width: 1600px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.tabla-info{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tabla-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--orangeCeti);
+    color: var(--whiteCeti);
+    padding: 8px 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+.calif-titulo {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.materias-titulo {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.infoGrupo {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#estadoHorario {
+    margin: 10px 0;
+    text-align: center;
+    color: #555;
+}
+.tabla-cuerpo {
+    background-color: #ffffff;
+    border-radius: 0 0 6px 6px;
+    overflow-x: auto;
+    border: 3px solid var(--orangeCeti);
+    border-top: none;
+}
+
+.tabla-calif {
+    width: 100%;
+    min-width: 700px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabla-calif thead th {
+    background-color: #b2dbdb;
+    color: var(--tealCeti);
+    height: 48px;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 3px solid var(--orangeCeti);
+    border-radius: 0;
+}
+
+.tabla-calif tbody tr:nth-child(even) {
+    background-color: var(--whiteCeti);
+}
+
+.tabla-calif tbody tr:hover {
+    background-color: #d6f4f4;
+}
+
+.tabla-calif td {
+    height: 56px;
+    padding: 8px 10px;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+    border: 3px solid var(--orangeCeti);
+    border-radius: 0;
+}
+
+.tabla-calif td.col-materia,
+.tabla-calif td:nth-child(2) {
+    text-align: left;
+}
+
+.tabla-calif td:not(:empty) {
+    background-color: transparent;
+    border-left: 1px solid var(--tealCeti);
+    border-radius: 0;
+}
+
+.tabla-calif td.col-final {
+    font-weight: 700;
+}
+
+.tabla-materias {
+    width: 100%;
+    min-width: 700px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabla-materias thead th {
+    background-color: #b2dbdb;
+    color: var(--tealCeti);
+    height: 48px;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 2px solid var(--orangeCeti);
+    border-radius: 0;
+}
+
+.tabla-materias tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-materias tbody tr:hover {
+    background-color: #d6f4f4;
+}
+
+.tabla-materias td {
+    height: 54px;
+    padding: 8px 10px;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+    border: 2px solid var(--orangeCeti);
+    border-radius: 0;
+}
+
+.tabla-materias td:nth-child(1),
+.tabla-materias td:nth-child(2) {
+    text-align: left;
+}
+
+
 /* al imprimir, oculta el botón */
 @media print {
     .btn-imprimir {

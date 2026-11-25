@@ -8,6 +8,9 @@ if (!token) {
 }
 
 function crearMaterias(materias, grupo, bodyMaterias) {
+
+    bodyMaterias.innerHTML = '';
+
     materias.forEach((materia) => {
         const { materia: nombreMateria, maestro, tipo } = materia;
 

@@ -73,6 +73,24 @@ const alumnoSchema = new mongoose.Schema(
             type: String,
             required: [true, 'El turno es obligatorio'],
             trim: true
+        },
+        
+        creditos: {
+            type: String,
+            required: [true, 'Los créditos son obligatorios'],
+            trim: true
+        },
+
+        promedio: {
+            type: Number,
+            required: [true, 'El promedio es obligatorio'],            
+
+        },
+
+        avatar: {
+            type: String,
+            required: [true, 'Los créditos son obligatorios'],
+            trim: true
         }
 
     });

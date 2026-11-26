@@ -33,16 +33,29 @@ async function obtenerDatosProtegidos() {
             return;
         }
 
+        const fotoUser = document.getElementById('fotoUser');
+        fotoUser.onerror = () => {
+            fotoUser.onerror = null;
+            fotoUser.src = '../img/alumnos/avatarDefault.png';
+        };
+
         const nombreCompleto = `${data.nombre} ${data.apellido}`;
 
         document.getElementById('nombreUser').textContent = nombreCompleto;
         document.getElementById('registroUser').textContent = data.registro;
-        document.getElementById('fotoUser').src = data.foto || '../img/logoCeti.png';
+        if(data.avatar){
+            fotoUser.src = `../img/alumnos/${data.avatar}`
+        }else{
+            fotoUser.src = '../img/alumnos/avatarDefault.png';
+        }
+    
         document.getElementById('grupoUser').textContent = data.grupo || '--';
         document.getElementById('carreraUser').textContent = data.carrera || '--';
         document.getElementById('nivelUser').textContent = data.nivel || '--';
         document.getElementById('estadoUser').textContent = data.estado || '--';
         document.getElementById('turnoUser').textContent = data.turno || '--';
+        document.getElementById('creditosUser').textContent = data.creditos || '0%';
+        document.getElementById('promedioUser').textContent = data.promedio || 'NR';
 
     }catch (error) {
         console.error('Error al obtener datos protegidos:', error);

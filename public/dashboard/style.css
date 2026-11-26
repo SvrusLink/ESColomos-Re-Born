@@ -591,10 +591,59 @@ nav ul li a:hover{
     text-align: left;
 }
 
-
-/* al imprimir, oculta el botón */
 @media print {
-    .btn-imprimir {
-        display: none;
+    .no-print,
+    .btn-imprimir,
+    nav,
+    footer,
+    .notaPie,
+    #estadoHorario {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        background-image: none !important;
+        color: #000;
+    }
+
+    .horario,
+    .horario-cuerpo {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .horario-header {
+        background: none;
+        color: #000;
+        padding: 0 0 6px 0;
+        border-radius: 0;
+        border-bottom: 1px solid #000;
+    }
+
+    .tabla-horario {
+        width: 100% ;
+        min-width: 0 ;
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    .tabla-horario th,
+    .tabla-horario td,
+    .tabla-horario .col-hora,
+    .tabla-horario td:not(:empty) {
+        background: #fff;
+        color: #000;
+        border: 1px solid #000;
+        border-radius: 0;
+        height: auto;
+        padding: 4px;
+        font-size: 10px ;
     }
 }

@@ -6,8 +6,8 @@ body {
 
 :root {
 	/* Font */
-	--font-dm-sans: DM Sans, Arial, sans-serif;
-	--font-rubik: Rubik, Arial, sans-serif;
+	--font-dm-sans:' DM Sans', Arial;
+	--font-rubik: 'Rubik', Arial;
 
 	--blueCeti: #0072bc;
 	--orangeCeti: #F58220;

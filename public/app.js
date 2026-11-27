@@ -2,18 +2,53 @@ const btnIngresar = document.getElementById('btnLogin');
 const formReg = document.getElementById('reg');
 const formPass = document.getElementById('pass');
 
+const modalErrorLogin = document.getElementById('modalErrorLogin');
+const mensajeError = document.getElementById('mensajeError');
+const cerrarErrorLogin = document.getElementById('cerrarErrorLogin');
+
+function mostrarError(mensaje){
+  if(!modalErrorLogin) return;
+
+  if(mensajeError && mensaje){
+      mensajeError.textContent = mensaje;
+  }
+
+  modalErrorLogin.classList.add('activo');
+}
+
+function ocultarLogin(){
+  modalErrorLogin?.classList.remove('activo');
+}
+
+cerrarErrorLogin?.addEventListener('click', ocultarLogin);
+modalErrorLogin?.addEventListener('click', (e) => {
+  if(e.target === modalErrorLogin){
+    ocultarLogin();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalErrorLogin?.classList.contains('activo')) {
+    ocultarLogin();
+  }
+});
+
+
 btnIngresar.addEventListener('click', async () => {
   const registro = formReg.value;
   const contraseña = formPass.value;
 
   if (!registro) {
-    alert("Por favor ingresa un registro");
+    mostrarError('Por favor ingresa tu registro.');
+    formReg.focus();
     return;
   }
   if (!contraseña) {
-    alert("Por favor ingresa tu contraseña");
+    mostrarError('Por favor ingresa tu contraseña.');
+    formPass.focus();
     return;
   }
+
 
   try {
     const respuesta = await fetch('/ceti/alumnos/auth', {
@@ -32,10 +67,11 @@ btnIngresar.addEventListener('click', async () => {
       localStorage.setItem('registroAlumno', data.alumno.registro); 
       window.location.href = './dashboard/dashboard.html';
     } else {
-      alert('Error: ' + data.mensaje);
+      mostrarError(data.mensaje || 'Registro o contraseña incorrectos.');
     }
 
   } catch (error) {
+    mostrarError('Error de conexión con el servidor');
     console.error('Error:', error);
   }
 

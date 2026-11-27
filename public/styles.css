@@ -192,7 +192,7 @@ input {
     height: 45px;
     padding: 10px;
     margin-top: 5px;
-    font-family: inherit;
+    font-family: var(--font-rubik);
     box-sizing: border-box;
     font-size: 16px;
 }
@@ -243,4 +243,71 @@ input[type="checkbox"] {
     transform: scale(1.02);
     background-color: var(--blueCeti);
     border-color: var(--blueCeti);
+}
+
+/*estilo del alert/modal asi se llaman*/
+.modal-Login{
+    font-family: var(--font-rubik);
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal-Login.activo{
+    display: flex;
+}
+
+.modal-card{
+    background-color: var(--whiteCeti);
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px var(--tealCeti);
+    text-align: center;
+}
+
+.modal-card h2{
+    background-color: var(--pumpkinCeti);
+    color: var(--whiteCeti);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 20px;
+    margin: 0;
+}
+
+.modal-card p{
+    color: black;
+    font-size: 18px;
+    padding: 22px 20px 10px;
+    margin: 0;
+}
+
+.modal-opciones{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 20px 22px;
+}
+
+.btn-confirmar{
+    background-color: var(--blueCeti);
+    color: var(--whiteCeti);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: var(--font-rubik);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-confirmar:hover{
+    background-color: #02375a;
 }

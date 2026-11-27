@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="../img/logoCeti.png">
     <script src="horario.js"></script>
+    <script src="logout.js" defer></script>
 </head>
 
 <body>
@@ -22,6 +23,10 @@
             <li><a href="calif.html">Calificaciones</a></li>
             <li><a href="materias.html">Materias</a></li>
             <li><a href="horario.html">Horario</a></li>
+            <li> <button type="button" id="btnLogout" class="nav-logout">
+                    <ion-icon name=" log-out-outline"></ion-icon>
+                    <span>Cerrar sesión</span>
+                </button></li>
         </ul>
     </nav>
 
@@ -67,6 +72,18 @@
             </div>
         </section>
     </main>
+
+    <!--para q no se pierda es la ventanita de confirmación-->
+        <div id="modalLogout" class="modal-Logout no-print" role="dialog" aria-modal="true" aria-label="tituloLogout">
+            <div class="modal-card">
+                <h2 id="tituloLogout">Cerrar sesión</h2>
+                <p>¿Segurx que deseas cerrar tu sesión?</p>
+                <div class="modal-opciones">
+                    <button type="button" id="cancelLogout" class="cancel-logout">Cancelar</button>
+                    <button type="button" id="confirmLogout" class="confirm-logout">Sí, cerrar mi sesión</button>
+                </div>
+            </div>
+        </div>
 
     <footer class="notaPie no-print">
         <div class="subdiv">

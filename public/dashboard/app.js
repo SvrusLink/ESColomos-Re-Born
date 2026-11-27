@@ -1,6 +1,101 @@
 const token = localStorage.getItem('token');
 const registro = localStorage.getItem('registroAlumno');
 
+const btnEditar = document.getElementById('btnEditar');
+const modalEditarBanner = document.getElementById('modalEditarBanner');
+const formEditarBanner = document.getElementById('formEditarBanner');
+const inputFotoBanner = document.getElementById('inputFotoBanner');
+const previewBannerImg = document.getElementById('previewBannerImg');
+const cancelarEditarBanner = document.getElementById('cancelarEditarBanner');
+const guardarEditarBanner = document.getElementById('guardarEditarBanner');
+
+const mainBanner = document.querySelector('section.banner-content');
+const BANNER_DEFAULT = '../img/alumnos/banner/bannerDefault.jpg';
+
+let bannerUrl = BANNER_DEFAULT;
+let urlTemp = null;
+
+function ponerBanner(urlImagen) {
+    bannerUrl = urlImagen;
+    if (mainBanner) {
+        mainBanner.style.backgroundImage = `url("${urlImagen}")`;
+    }
+}
+
+function limpiarUrlTemp() {
+    if (urlTemp) {
+        URL.revokeObjectURL(urlTemp);
+        urlTemp = null;
+    }
+}
+
+btnEditar?.addEventListener('click', () => {
+    formEditarBanner?.reset();
+    limpiarUrlTemp();
+    if (previewBannerImg) {
+        previewBannerImg.src = bannerUrl;
+    }
+    modalEditarBanner?.classList.add('activo');
+});
+
+function cerrarModalBanner() {
+    limpiarUrlTemp();
+    modalEditarBanner?.classList.remove('activo');
+}
+
+cancelarEditarBanner?.addEventListener('click', cerrarModalBanner);
+modalEditarBanner?.addEventListener('click', (e) => {
+    if (e.target === modalEditarBanner) cerrarModalBanner();
+});
+
+inputFotoBanner?.addEventListener('change', () => {
+    const archivo = inputFotoBanner.files?.[0];
+    limpiarUrlTemp();
+
+    if (!archivo) {
+        if (previewBannerImg) previewBannerImg.src = bannerUrl;
+        return;
+    }
+
+    urlTemp = URL.createObjectURL(archivo);
+    if (previewBannerImg) previewBannerImg.src = urlTemp;
+});
+
+formEditarBanner?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const archivo = inputFotoBanner?.files?.[0];
+    if (!archivo) return;
+
+    const formData = new FormData();
+    formData.append('banner', archivo);
+
+    guardarEditarBanner.disabled = true;
+
+    try {
+        const respuesta = await fetch(`/ceti/alumnos/${registro}/banner`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            body: formData
+        });
+
+        const data = await respuesta.json();
+
+        if (respuesta.ok && data.banner) {
+            ponerBanner(`../img/alumnos/banner/${data.banner}?v=${Date.now()}`);
+            cerrarModalBanner();
+        } else {
+            alert(data.mensaje || 'No se pudo actualizar el banner.');
+        }
+    } catch (error) {
+        console.error('Error al subir banner:', error);
+        alert('Error de conexión con el servidor.');
+    } finally {
+        guardarEditarBanner.disabled = false;
+    }
+});
 
 if (!token) {
     window.location.href = '../';
@@ -48,6 +143,12 @@ async function obtenerDatosProtegidos() {
         }else{
             fotoUser.src = '../img/alumnos/avatarDefault.png';
         }
+
+        ponerBanner(
+            data.banner
+                ? `../img/alumnos/banner/${data.banner}`
+                : BANNER_DEFAULT
+        );
     
         document.getElementById('grupoUser').textContent = data.grupo || '--';
         document.getElementById('carreraUser').textContent = data.carrera || '--';

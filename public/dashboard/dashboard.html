@@ -41,7 +41,7 @@
                     <h1 id="nombreUser">Nombre del Usuario</h1>
                     <p id="registroUser">Registro del Usuario</p>
                 </div>
-                <button class="editarBanner">Editar banner</button>
+                <button id="btnEditar" class="editarBanner">Editar banner</button>
             </section>
 
             <div class="dashboard-container">
@@ -94,6 +94,27 @@
             </div>
         </div>
 
+        <!--modal para editar el banner facebookero-->
+        <div id="modalEditarBanner" class="modal-Editar" role="dialog" aria-modal="true" aria-labelledby="tituloEditar">
+            <div class="modal-card modal-banner-card">
+                <h2 id="tituloEditar">Personalizar banner</h2>
+                <form id="formEditarBanner" class="form-banner">
+                    <div class="preview-banner-rect">
+                        <img id="previewBannerImg" src="../img/banners/bannerDefault.jpg" alt="Vista previa del banner">
+                    </div>
+
+                    <label for="inputFotoBanner" class="label-campo">
+                        Imagen de banner (JPG, PNG o WEBP, máx. 3 MB)
+                    </label>
+                    <input type="file" id="inputFotoBanner" name="banner" accept="image/png, image/jpeg, image/webp">
+
+                    <div class="modal-acciones">
+                        <button type="button" id="cancelarEditarBanner" class="btn-cancelar">Cancelar</button>
+                        <button type="submit" id="guardarEditarBanner" class="btn-confirmar">Guardar banner</button>
+                    </div>
+                </form>
+            </div>
+        </div> 
 
         <footer class="notaPie">
             <div class="subdiv">

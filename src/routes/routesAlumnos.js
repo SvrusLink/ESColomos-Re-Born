@@ -7,12 +7,43 @@ const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
 const { ObjectId } = require('mongodb');
 const { verificarToken } = require('../../middleware/auth');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS
   }
+});
+
+const carpetaBanner = path.join(__dirname, '../../public/img/alumnos/banner');
+fs.mkdirSync(carpetaBanner, { recursive: true });
+
+const storageBanner = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, carpetaBanner);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    cb(null, `banner-${req.params.registro}-${Date.now()}${ext}`);
+  }
+});
+
+const fileFilterBanner = (req, file, cb) => {
+  const permitidos = ['image/jpeg', 'image/png', 'image/webp'];
+  if (permitidos.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Solo se permiten imágenes JPG, PNG o WEBP'), false);
+  }
+};
+
+const uploadBanner = multer({
+  storage: storageBanner,
+  fileFilter: fileFilterBanner,
+  limits: { fileSize: 3 * 1024 * 1024 }
 });
 
 
@@ -251,6 +282,46 @@ router.post("/auth", async (req, res) => {
   } catch (error) {
     console.error('Error en el login:', error);
     res.status(500).json({ error: 'Error interno del servidor' });
+  }
+});
+
+router.post('/:registro/banner', verificarToken, (req, res, next) => {
+  uploadBanner.single('banner')(req, res, (err) => {
+    if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ mensaje: 'La imagen no debe superar los 3 MB.' });
+    }
+    if (err) {
+      return res.status(400).json({ mensaje: err.message || 'Archivo no válido.' });
+    }
+    next();
+  });
+}, async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ mensaje: 'No se recibió ninguna imagen.' });
+    }
+
+    const db = getDb();
+    const coleccion = db.collection('Alumnos');
+    const reg = req.params.registro;
+    const nombreArchivo = req.file.filename;
+
+    const resultado = await coleccion.updateOne(
+      { registro: reg },
+      { $set: { banner: nombreArchivo } }
+    );
+
+    if (resultado.matchedCount === 0) {
+      return res.status(404).json({ mensaje: 'No existe un alumno con ese registro.' });
+    }
+
+    return res.status(200).json({
+      mensaje: 'Banner actualizado correctamente.',
+      banner: nombreArchivo
+    });
+  } catch (error) {
+    console.error('Error al actualizar banner:', error);
+    return res.status(500).json({ mensaje: 'Error interno al guardar el banner.' });
   }
 });
 

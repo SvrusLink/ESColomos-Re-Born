@@ -487,6 +487,51 @@ router.get("/:registro/materias", verificarToken, async (req, res) => {
   }
 });
 
+router.get("/:registro/avisos", verificarToken, async (req, res) => {
+  if (req.usuario.rol = "alumno") {
+    console.log("Usuario alumno")
+  } else if (req.usuario.rol = "admin") {
+    console.log("Usuario administrador")
+  } else {
+    return res.status(403).json({
+      mensaje: "Rol desconocido"
+    });
+  }
+
+  try {
+    const db = getDb();
+    const reg = req.params.registro;
+    const coleccion = db.collection('Alumnos');
+    const coleccionAvisos = db.collection('Avisos');
+    const alumno = await coleccion.findOne({ registro: reg });
+
+    if (!coleccionAvisos) {
+      return res.status(404).json({
+        mensaje: "No hay avisos"
+      });
+    }
+
+    console.log(alumno.nivel)
+
+    const avisos = await coleccionAvisos.find({nivel: alumno.nivel}).toArray();
+    const listaAvisos = [];
+
+    for (const aviso of avisos) {
+      listaAvisos.push({
+        titulo: aviso.titulo,
+        cuerpo: aviso.cuerpo
+      });
+    }
+    res.status(200).json({ listaAvisos });
+
+  } catch (error) {
+    console.error('Error al obtener avisos', error);
+    res.status(500).json({
+      error: 'Error interno del servidor'
+    });
+  }
+});
+
 router.post('/mail', async (req, res) => {
   const { to, subject, } = req.body;
 

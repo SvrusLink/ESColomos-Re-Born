@@ -1,183 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>EsColomos</title>
-        <meta charset="utf-8">
-        <meta name="viewport" content="initial-scale=1, width=device-width">
-        <script src="app.js" defer></script>
-        <script src="logout.js" defer></script>
-        <link rel="stylesheet" href="style.css" />
-        <link rel="stylesheet" href="../global.css" />
-        <link rel="icon" type="image/png" href="../img/logoCeti.png">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
-    </head>
 
-    <body>
-        <nav>
-            <ul>
-                <li class="logoNav">
-                    <a>
-                        <img src="../img/logoNavBar.png" alt="Logo">
-                    </a>
-                </li>
-                <li><a href="calif.html">Calificaciones</a></li>
-                <li><a href="materias.html">Materias</a></li>
-                <li> <a href="horario.html">Horario</a></li>
-                <li> <button type="button" id="btnLogout" class="nav-logout">
+<head>
+    <title>EsColomos</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <script src="app.js" defer></script>
+    <script src="logout.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../global.css" />
+    <link rel="icon" type="image/png" href="../img/logoCeti.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li class="logoNav">
+                <a>
+                    <img src="../img/logoNavBar.png" alt="Logo">
+                </a>
+            </li>
+            <li><a href="calif.html">Calificaciones</a></li>
+            <li><a href="materias.html">Materias</a></li>
+            <li> <a href="horario.html">Horario</a></li>
+            <li> <button type="button" id="btnLogout" class="nav-logout">
                     <ion-icon name=" log-out-outline"></ion-icon>
                     <span>Cerrar sesión</span>
                 </button></li>
-            </ul>
-        </nav>
+        </ul>
+    </nav>
 
-        <main class="banner">
-            <section class="banner-content">
-                <div class="avatar">
-                    <img id="fotoUser" src="../img/alumnos/avatarDefault.png">
-                </div>
-                <div class="user-info">
-                    <h1 id="nombreUser">Nombre del Usuario</h1>
-                    <p id="registroUser">Registro del Usuario</p>
-                </div>
-                <button id="btnEditar" class="editarBanner">Editar banner</button>
-            </section>
+    <main class="banner">
+        <section class="banner-content">
+            <div class="avatar">
+                <img id="fotoUser" src="../img/alumnos/avatarDefault.png">
+            </div>
+            <div class="user-info">
+                <h1 id="nombreUser">Nombre del Usuario</h1>
+                <p id="registroUser">Registro del Usuario</p>
+            </div>
+            <button id="btnEditar" class="editarBanner">Editar banner</button>
+        </section>
 
-            <div class="dashboard-container">
-                <div class="left-column">
-                    <div class="card-box">
-                        <h2>Datos Personales</h2>
-                        <div class="lista-datos">
-                            <p><strong>Grupo:</strong> <span id="grupoUser">--</span></p>
-                            <p><strong>Carrera:</strong> <span id="carreraUser">--</span></p>
-                            <p><strong>Nivel:</strong> <span id="nivelUser">--</span></p>
-                            <p><strong>Estado:</strong> <span id="estadoUser">--</span></p>
-                            <p><strong>Turno:</strong> <span id="turnoUser">--</span></p>
-                        </div>
-                    </div>
-
-                    <div class="mini-card">
-                        <div class="credit-card">
-                            <h3>Créditos</h3>
-                            <p id="creditosUser">--0</p>
-                        </div>
-
-                        <div class="gpa-card">
-                            <h3>Promedio</h3>
-                            <p id="promedioUser">--0</p>
-                        </div>
+        <div class="dashboard-container">
+            <div class="left-column">
+                <div class="card-box">
+                    <h2>Datos Personales</h2>
+                    <div class="lista-datos">
+                        <p><strong>Grupo:</strong> <span id="grupoUser">--</span></p>
+                        <p><strong>Carrera:</strong> <span id="carreraUser">--</span></p>
+                        <p><strong>Nivel:</strong> <span id="nivelUser">--</span></p>
+                        <p><strong>Estado:</strong> <span id="estadoUser">--</span></p>
+                        <p><strong>Turno:</strong> <span id="turnoUser">--</span></p>
                     </div>
                 </div>
 
+                <div class="mini-card">
+                    <div class="credit-card">
+                        <h3>Créditos</h3>
+                        <p id="creditosUser">--0</p>
+                    </div>
 
-                <div class="right-column">
-                    <div class="card-box-avisos">
-                        <div class="avisos-header">
-                            <h2>Avisos</h2>
-                            <button class="filtrar">Filtrar</button>
-                        </div>  
+                    <div class="gpa-card">
+                        <h3>Promedio</h3>
+                        <p id="promedioUser">--0</p>
                     </div>
                 </div>
             </div>
-        </main>
 
-        <!--para q no se pierda es la ventanita de confirmación-->
-        <div id="modalLogout" class="modal-Logout no-print" role="dialog" aria-modal="true" aria-label="tituloLogout">
-            <div class="modal-card">
-                <h2 id="tituloLogout">Cerrar sesión</h2>
-                <p>¿Deseas cerrar tu sesión?</p>
-                <div class="modal-opciones">
-                    <button type="button" id="cancelLogout" class="cancel-logout">Cancelar</button>
-                    <button type="button" id="confirmLogout" class="confirm-logout">Sí, cerrar mi sesión</button>
+
+            <div class="right-column">
+                <div class="card-box-avisos">
+                    <div class="avisos-header">
+                        <h2>Avisos</h2>
+                        <button class="filtrar">Filtrar</button>
+                    </div>
+                    <div class="aviso" id="aviso">
+                        <h3>Aviso Demo</h3>
+                        <p>Hola aviso</p>
+                    </div>
                 </div>
             </div>
         </div>
+    </main>
 
-        <!--modal para editar el banner facebookero-->
-        <div id="modalEditarBanner" class="modal-Editar" role="dialog" aria-modal="true" aria-labelledby="tituloEditar">
-            <div class="modal-card modal-banner-card">
-                <h2 id="tituloEditar">Personalizar banner</h2>
-                <form id="formEditarBanner" class="form-banner">
-                    <div class="preview-banner-rect">
-                        <img id="previewBannerImg" src="../img/banners/bannerDefault.jpg" alt="Vista previa del banner">
-                    </div>
-
-                    <label for="inputFotoBanner" class="label-campo">
-                        Imagen de banner (JPG, PNG o WEBP, máx. 3 MB)
-                    </label>
-                    <input type="file" id="inputFotoBanner" name="banner" accept="image/png, image/jpeg, image/webp">
-
-                    <div class="modal-acciones">
-                        <button type="button" id="cancelarEditarBanner" class="btn-cancelar">Cancelar</button>
-                        <button type="submit" id="guardarEditarBanner" class="btn-confirmar">Guardar banner</button>
-                    </div>
-                </form>
+    <!--para q no se pierda es la ventanita de confirmación-->
+    <div id="modalLogout" class="modal-Logout no-print" role="dialog" aria-modal="true" aria-label="tituloLogout">
+        <div class="modal-card">
+            <h2 id="tituloLogout">Cerrar sesión</h2>
+            <p>¿Deseas cerrar tu sesión?</p>
+            <div class="modal-opciones">
+                <button type="button" id="cancelLogout" class="cancel-logout">Cancelar</button>
+                <button type="button" id="confirmLogout" class="confirm-logout">Sí, cerrar mi sesión</button>
             </div>
-        </div> 
+        </div>
+    </div>
 
-        <footer class="notaPie">
-            <div class="subdiv">
-                <div class="box">
-                    <figure>
-                        <a href="/" aria-label="Inicio CETI">
-                            <img src="../img/logoNavBar.png" alt="Logo de CETI">
+    <!--modal para editar el banner facebookero-->
+    <div id="modalEditarBanner" class="modal-Editar" role="dialog" aria-modal="true" aria-labelledby="tituloEditar">
+        <div class="modal-card modal-banner-card">
+            <h2 id="tituloEditar">Personalizar banner</h2>
+            <form id="formEditarBanner" class="form-banner">
+                <div class="preview-banner-rect">
+                    <img id="previewBannerImg" src="../img/banners/bannerDefault.jpg" alt="Vista previa del banner">
+                </div>
+
+                <label for="inputFotoBanner" class="label-campo">
+                    Imagen de banner (JPG, PNG o WEBP, máx. 3 MB)
+                </label>
+                <input type="file" id="inputFotoBanner" name="banner" accept="image/png, image/jpeg, image/webp">
+
+                <div class="modal-acciones">
+                    <button type="button" id="cancelarEditarBanner" class="btn-cancelar">Cancelar</button>
+                    <button type="submit" id="guardarEditarBanner" class="btn-confirmar">Guardar banner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="notaPie">
+        <div class="subdiv">
+            <div class="box">
+                <figure>
+                    <a href="/" aria-label="Inicio CETI">
+                        <img src="../img/logoNavBar.png" alt="Logo de CETI">
+                    </a>
+                </figure>
+            </div>
+
+            <div class="box">
+                <h2>Contacto</h2>
+                <ul class="menu">
+                    <li class="menu-elem">
+                        <span class="icon">
+                            <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+                            Calle Nueva Escocia #1885 Providencia 5A Sección
+                        </span>
+                    </li>
+                    <li class="menu-elem">
+                        <a href="tel:+523337060494" class="icon">
+                            <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+                            +52 33 3706 0494
                         </a>
-                    </figure>
-                </div>
-
-                <div class="box">
-                    <h2>Contacto</h2>
-                    <ul class="menu">
-                        <li class="menu-elem">
-                            <span class="icon">
-                                <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
-                                Calle Nueva Escocia #1885 Providencia 5A Sección
-                            </span>
-                        </li>
-                        <li class="menu-elem">
-                            <a href="tel:+523337060494" class="icon">
-                                <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
-                                +52 33 3706 0494
-                            </a>
-                        </li>
-                        <li class="menu-elem">
-                            <a href="mailto:admin@ceti.mx" class="icon">
-                                <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-                                admin@ceti.mx
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="box">
-                    <h2>Síguenos</h2>
-                    <ul class="menu-social">
-                        <li class="icon-elem">
-                            <a href="https://www.facebook.com/p/CETI-Plantel-Colomos-100057477579126/?locale=es_LA" class="icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
-                            </a>
-                        </li>
-                        <li class="icon-elem">
-                            <a href="https://www.instagram.com/ceti_institucional/?hl=es" class="icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>
-                            </a>
-                        </li>
-                        <li class="icon-elem">
-                            <a href="https://x.com/CETI_inst?lang=es" class="icon" target="_blank" rel="noopener noreferrer" aria-label="X">
-                                <ion-icon name="logo-x" aria-hidden="true"></ion-icon>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                    </li>
+                    <li class="menu-elem">
+                        <a href="mailto:admin@ceti.mx" class="icon">
+                            <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+                            admin@ceti.mx
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-            <div class="subdiv2">
-                <small>&copy; 1968 Centro de Enseñanza Técnica e Industrial</small>
+            <div class="box">
+                <h2>Síguenos</h2>
+                <ul class="menu-social">
+                    <li class="icon-elem">
+                        <a href="https://www.facebook.com/p/CETI-Plantel-Colomos-100057477579126/?locale=es_LA"
+                            class="icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
+                        </a>
+                    </li>
+                    <li class="icon-elem">
+                        <a href="https://www.instagram.com/ceti_institucional/?hl=es" class="icon" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram">
+                            <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>
+                        </a>
+                    </li>
+                    <li class="icon-elem">
+                        <a href="https://x.com/CETI_inst?lang=es" class="icon" target="_blank" rel="noopener noreferrer"
+                            aria-label="X">
+                            <ion-icon name="logo-x" aria-hidden="true"></ion-icon>
+                        </a>
+                    </li>
+                </ul>
             </div>
-        </footer>
+        </div>
 
-        <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-        <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-    </body>
+        <div class="subdiv2">
+            <small>&copy; 1968 Centro de Enseñanza Técnica e Industrial</small>
+        </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+
 </html>

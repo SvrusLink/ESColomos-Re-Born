@@ -29,6 +29,11 @@ function limpiarUrlTemp() {
     }
 }
 
+if (!token) {
+    console.log("No hay token")
+    window.location.href = '../';
+}
+
 btnEditar?.addEventListener('click', () => {
     formEditarBanner?.reset();
     limpiarUrlTemp();
@@ -97,25 +102,20 @@ formEditarBanner?.addEventListener('submit', async (e) => {
     }
 });
 
-if (!token) {
-    window.location.href = '../';
-    console.log("No hay token")
-}
-
 async function obtenerDatosProtegidos() {
-    try{
+    try {
         const respuesta = await fetch(`/ceti/alumnos/${registro}`, {
             method: 'GET',
             headers: {
-                'Authorization': `Bearer ${token}`, 
+                'Authorization': `Bearer ${token}`,
                 'Content-Type': 'application/json'
             }
         });
-        
+
         if (respuesta.status === 401 || respuesta.status === 403) {
             alert('Tu sesión ha expirado o no tienes permisos');
             localStorage.removeItem('token');
-            localStorage.removeItem('registroAlumno'); 
+            localStorage.removeItem('registroAlumno');
             window.location.href = '/login.html';
             return;
         }
@@ -123,7 +123,7 @@ async function obtenerDatosProtegidos() {
         const data = await respuesta.json();
         console.log('Datos protegidos obtenidos:', data);
 
-        if(!respuesta.ok) {
+        if (!respuesta.ok) {
             document.getElementById('nombreUser').textContent = data.mensaje || "Error al obtener datos";
             return;
         }
@@ -138,9 +138,9 @@ async function obtenerDatosProtegidos() {
 
         document.getElementById('nombreUser').textContent = nombreCompleto;
         document.getElementById('registroUser').textContent = data.registro;
-        if(data.avatar){
+        if (data.avatar) {
             fotoUser.src = `../img/alumnos/${data.avatar}`
-        }else{
+        } else {
             fotoUser.src = '../img/alumnos/avatarDefault.png';
         }
 
@@ -149,7 +149,7 @@ async function obtenerDatosProtegidos() {
                 ? `../img/alumnos/banner/${data.banner}`
                 : BANNER_DEFAULT
         );
-    
+
         document.getElementById('grupoUser').textContent = data.grupo || '--';
         document.getElementById('carreraUser').textContent = data.carrera || '--';
         document.getElementById('nivelUser').textContent = data.nivel || '--';
@@ -158,9 +158,57 @@ async function obtenerDatosProtegidos() {
         document.getElementById('creditosUser').textContent = data.creditos || '0%';
         document.getElementById('promedioUser').textContent = data.promedio || 'NR';
 
-    }catch (error) {
+    } catch (error) {
         console.error('Error al obtener datos protegidos:', error);
     }
 }
 
+function crearAvisos(avisos, bodyAviso) {
+
+    bodyAviso.innerHTML = '';
+
+    avisos.forEach((aviso) => {
+        const tituloAviso = document.createElement('h3');
+        const cuerpoAviso = document.createElement('p');
+
+        tituloAviso.textContent = aviso.titulo || 'Sin Titulo';
+        cuerpoAviso.textContent = aviso.cuerpo || 'Sin Cuerpo';
+
+        bodyAviso.appendChild(tituloAviso);
+        bodyAviso.appendChild(cuerpoAviso);
+    });
+}
+
+async function cargarAvisos() {
+    const aviso = document.getElementById('aviso');
+
+    try {
+        const respuesta = await fetch(`/ceti/alumnos/${registro}/avisos`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const data = await respuesta.json();
+
+        if (respuesta.status == 403) {
+            console.log("Token expirado")
+            localStorage.removeItem('token');
+            localStorage.removeItem('registroAlumno');
+            window.location.href = '../';
+        } else if (!respuesta.ok) {
+            return;
+        }
+        if (!data.listaAvisos || data.listaAvisos.length === 0) {
+            return;
+        }
+        crearAvisos(data.listaAvisos, aviso);
+    } catch (error) {
+        console.error('Error al cargar los avisos: ', error);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', cargarAvisos);
 obtenerDatosProtegidos();

@@ -10,26 +10,31 @@ if (!token) {
 function crearMaterias(materias, grupo, bodyMaterias) {
 
     bodyMaterias.innerHTML = '';
+    const listaMaterias = new Set();
 
     materias.forEach((materia) => {
         const { materia: nombreMateria, maestro, tipo } = materia;
 
-        const fila = document.createElement('tr');
-        const materiaName = document.createElement('td');
-        const docente = document.createElement('td');
-        const grupoDato = document.createElement('td');
-        const tipoDato = document.createElement('td');
+        if (!listaMaterias.has(nombreMateria)) {
+            const fila = document.createElement('tr');
+            const materiaName = document.createElement('td');
+            const docente = document.createElement('td');
+            const grupoDato = document.createElement('td');
+            const tipoDato = document.createElement('td');
 
-        materiaName.textContent = nombreMateria || 'Sin materia';
-        docente.textContent = maestro || 'Sin maestro';
-        grupoDato.textContent = grupo || 'Sin grupo';
-        tipoDato.textContent = tipo || 'Sin tipo';
+            materiaName.textContent = nombreMateria || 'Sin materia';
+            docente.textContent = maestro || 'Sin maestro';
+            grupoDato.textContent = grupo || 'Sin grupo';
+            tipoDato.textContent = tipo || 'Sin tipo';
 
-        fila.appendChild(materiaName);
-        fila.appendChild(docente);
-        fila.appendChild(grupoDato);
-        fila.appendChild(tipoDato);
-        bodyMaterias.appendChild(fila);
+            fila.appendChild(materiaName);
+            fila.appendChild(docente);
+            fila.appendChild(grupoDato);
+            fila.appendChild(tipoDato);
+
+            bodyMaterias.appendChild(fila);
+            listaMaterias.add(nombreMateria);
+        }
     });
 }
 

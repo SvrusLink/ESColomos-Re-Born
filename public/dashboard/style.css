@@ -719,6 +719,16 @@ nav ul li a:hover {
         color: #000;
     }
 
+    .tabla-bloque, .tabla-cuerpo{
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow: visible;
+        border-radius: 0;
+    }
+
     .horario,
     .horario-cuerpo {
         width: 100%;
@@ -730,12 +740,28 @@ nav ul li a:hover {
         border-radius: 0;
     }
 
+    .tabla-header{
+        background: none;
+        color: var(--tealCeti);
+        padding: 0 0 6px 0;
+        border-radius: 0;
+        border-bottom: 1px solid #ffffff;
+    }
+
     .horario-header {
         background: none;
         color: #000;
         padding: 0 0 6px 0;
         border-radius: 0;
         border-bottom: 1px solid #000;
+    }
+
+    .tabla-materias{
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
     }
 
     .tabla-horario {

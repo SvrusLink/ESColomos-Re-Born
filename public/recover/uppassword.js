@@ -3,20 +3,66 @@ const formPass = document.getElementById('pass');
 const formVerPass = document.getElementById('verPass');
 const registro = localStorage.getItem('registroAlumnoNuevaContraseñaVerfiificacion');
 
+
+const modalError = document.getElementById('modalError');
+const mensajeError = document.getElementById('mensajeError');
+const cerrarError = document.getElementById('cerrarError');
+
+let redirigirAlCerrar = false;
+
+function mostrarError(mensaje, redirigir=false){
+  if(!modalError) return;
+
+  redirigirAlCerrar = redirigir;
+
+  if(mensajeError && mensaje){
+      mensajeError.textContent = mensaje;
+  }
+
+  modalError.classList.add('activo');
+}
+
+function ocultarRecover(){
+  modalError?.classList.remove('activo');
+  if (redirigirAlCerrar) {
+    redirigirAlCerrar = false;
+    window.location.href = '../';
+  }
+}
+
+cerrarError?.addEventListener('click', ocultarRecover);
+modalError?.addEventListener('click', (e) => {
+  if(e.target === modalError){
+    ocultarRecover();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalError?.classList.contains('activo')) {
+    ocultarRecover();
+  }
+});
+
 btnRecover.addEventListener('click', async () => {
   const password = formPass.value;
   const newPassword = formVerPass.value;
 
   if (!registro) {
     window.location.href = '../';
+    return;
   } else if (!password) {
-    alert("Por favor ingresa la nueva contraseña");
+    mostrarError('Por favor ingresa la nueva contraseña.');
+    formPass.focus();
+    //alert("Por favor ingresa la nueva contraseña");
     return;
   } else if (!newPassword) {
-    alert("Por favor vuelve a ingresar la nueva contraseña");
+    mostrarError('Por favor ingresa la nueva contraseña.');
+    formVerPass.focus();
+    //alert("Por favor vuelve a ingresar la nueva contraseña");
     return;
   } else if (password != newPassword) {
-    alert("Las contraseñas no coinciden");
+    mostrarError('Las contraseña no coinciden.');
+    //alert("Las contraseñas no coinciden");
     return;
   }
 
@@ -37,16 +83,19 @@ btnRecover.addEventListener('click', async () => {
 
     if (respuesta.ok) {
       console.log("Actualización exitosa:", data);
-      alert("Tu contraseña ha sido actualizada.");
+      mostrarError('Tu contraseña ha sido actualizada.', true);
+      //alert("Tu contraseña ha sido actualizada.");
       localStorage.removeItem('registroAlumnoNuevaContraseñaVerfiificacion');
-      window.location.href = '../';
+      //window.location.href = '../';
     } else {
       console.error("Error en la actualización:", data.message);
-      alert("Hubo un problema al actualizar la contraseña.");
+      mostrarError(data.message || 'Hubo un problema al actualizar la contraseña.');
+      //alert("Hubo un problema al actualizar la contraseña.");
       localStorage.removeItem('registroAlumnoNuevaContraseñaVerfiificacion'); 
     }
   } catch (error) {
     console.error("Error de red o conexión fallida:", error);
+    mostrarError('Error de conexión con el servidor.');
   }
 
 });

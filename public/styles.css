@@ -245,6 +245,7 @@ input[type="checkbox"] {
     border-color: var(--blueCeti);
 }
 
+
 /*estilo del alert/modal asi se llaman*/
 .modal-Login{
     font-family: var(--font-rubik);

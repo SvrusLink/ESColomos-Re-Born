@@ -1,12 +1,12 @@
 require('dotenv').config();
 
 const express = require("express");
-const { conectarDB, getDb } = require('../config/db');
+const { conectarDB, getDb } = require('./config/db');
 
 const app = express();
 const PORT = process.env.PORT;
-const rutasAlumnos = require('./routes/routesAlumnos');
-const rutasMaestros = require('./routes/routesMaestro');
+const rutasAlumnos = require('./src/routes/routesAlumnos');
+const rutasMaestros = require('./src/routes/routesMaestro');
 const path = require('path');
 
 app.use(express.json());

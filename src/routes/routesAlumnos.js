@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const nodemailer = require('nodemailer');
 const { getDb } = require('../../config/db');
 const Alumno = require('../models/alumnoModel');
 const { ObjectId } = require('mongodb');
@@ -41,11 +40,11 @@ const uploadBanner = multer({
 
 
 router.get("/", verificarToken, async (req, res) => {
-  if (req.usuario.rol = "alumno") {
+  if (req.usuario.rol == "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
     });
-  } else if (req.usuario.rol = "admin") {
+  } else if (req.usuario.rol == "admin") {
     console.log("Usuario administrador")
   } else {
     return res.status(403).json({
@@ -91,11 +90,11 @@ router.get("/:registro", async (req, res) => {
 });
 
 router.post("/", verificarToken, async (req, res) => {
-  if (req.usuario.rol = "alumno") {
+  if (req.usuario.rol == "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
     });
-  } else if (req.usuario.rol = "admin") {
+  } else if (req.usuario.rol == "admin") {
     console.log("Usuario administrador")
   } else {
     return res.status(403).json({
@@ -135,11 +134,11 @@ router.post("/", verificarToken, async (req, res) => {
 });
 
 router.delete("/:registro", verificarToken, async (req, res) => {
-  if (req.usuario.rol = "alumno") {
+  if (req.usuario.rol == "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
     });
-  } else if (req.usuario.rol = "admin") {
+  } else if (req.usuario.rol == "admin") {
     console.log("Usuario administrador")
   } else {
     return res.status(403).json({
@@ -169,11 +168,11 @@ router.delete("/:registro", verificarToken, async (req, res) => {
 });
 
 router.put("/:registro", verificarToken, async (req, res) => {
-  if (req.usuario.rol = "alumno") {
+  if (req.usuario.rol == "alumno") {
     return res.status(403).json({
       mensaje: "Los alumnos no tienen permitido acceder"
     });
-  } else if (req.usuario.rol = "admin") {
+  } else if (req.usuario.rol == "admin") {
     console.log("Usuario administrador")
   } else {
     return res.status(403).json({

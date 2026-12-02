@@ -7,19 +7,15 @@ const app = express();
 const PORT = process.env.PORT;
 const rutasAlumnos = require('./routes/routesAlumnos');
 const rutasMaestros = require('./routes/routesMaestro');
+const rutasAdmin = require('./routes/routesAdmin');
 const path = require('path');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 app.use('/ceti/alumnos', rutasAlumnos);
+app.use('/ceti/admin', rutasAdmin);
 app.use('/ceti/maestros', rutasMaestros);
 app.use(express.json());
-
-/*app.get("/", (req, res) => {
-  res.json({
-    mensaje: "ESColomos Abierto"
-  });
-});*/
 
 async function iniciarServidor() {
   try {

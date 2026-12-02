@@ -59,7 +59,8 @@ btnRecover.addEventListener('click', async () => {
     const data = await respuesta.json();
     
     if (respuesta.ok) {
-      alert("¡Correo enviado correctamente!");
+      //alert("¡Correo enviado correctamente!");
+      mostrarError('¡Correo enviado correctamente!');
       console.log("Respuesta del servidor:", data);
       localStorage.setItem('registroAlumnoNuevaContraseñaVerfiificacion', registro); 
     } else {

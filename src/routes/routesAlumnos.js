@@ -10,17 +10,6 @@ const { verificarToken } = require('../../middleware/auth');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  },
-  family: 4
-});
 
 const carpetaBanner = path.join(__dirname, '../../public/img/alumnos/banner');
 fs.mkdirSync(carpetaBanner, { recursive: true });
@@ -536,6 +525,7 @@ router.get("/:registro/avisos", verificarToken, async (req, res) => {
   }
 });
 
+/*
 router.post('/mail', async (req, res) => {
   const { to, subject, } = req.body;
 
@@ -566,6 +556,54 @@ router.post('/mail', async (req, res) => {
   } catch (error) {
     console.error("Error enviando correo:", error);
     res.status(500).json({ message: 'Error interno al enviar el correo', error: error.toString() });
+  }
+});
+*/
+
+router.post('/mail', async (req, res) => {
+  const { to, subject } = req.body;
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; text-align: center; padding: 40px 20px; background-color: #f9f9f9;">
+      <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="color: #333;">Reestablecer Contraseña</h2>
+        <p style="color: #555; font-size: 16px;">Este correo fue solicitado por el alumno para reestablecer la contraseña.</p>
+        
+        <a href="${process.env.FRONTEND_URL}/recover/uppassword.html" style="display: inline-block; margin-top: 20px; padding: 14px 28px; background-color: #0072bc; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
+          Restablecer mi contraseña
+        </a>
+        
+        <p style="margin-top: 30px; color: #999; font-size: 13px;">Este enlace expirará en 24 horas.</p>
+      </div>
+    </div>
+  `;
+
+  try {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'accept': 'application/json',
+        'api-key': process.env.BREVO_API_KEY,
+        'content-type': 'application/json'
+      },
+      body: JSON.stringify({
+        sender: { name: 'EsColomos ReBorn', email: process.env.EMAIL_USER }, // El correo que verificaste en Brevo
+        to: [{ email: to }],
+        subject: subject,
+        htmlContent: htmlBody
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(JSON.stringify(data));
+    }
+
+    res.status(200).json({ message: 'Correo enviado con éxito', id: data.messageId });
+  } catch (error) {
+    console.error("Error enviando correo:", error);
+    res.status(500).json({ message: 'Error interno al enviar el correo', error: error.message });
   }
 });
 

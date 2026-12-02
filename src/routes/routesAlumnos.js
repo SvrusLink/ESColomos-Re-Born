@@ -587,7 +587,7 @@ router.post('/mail', async (req, res) => {
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        sender: { name: 'EsColomos ReBorn', email: process.env.EMAIL_USER }, // El correo que verificaste en Brevo
+        sender: { name: 'EsColomos ReBorn', email: process.env.EMAIL_USER },
         to: [{ email: to }],
         subject: subject,
         htmlContent: htmlBody
